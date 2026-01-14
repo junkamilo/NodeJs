@@ -4,10 +4,12 @@
 // import { getUserById } from "./js-foundation/03-callbacks.js";
 // import { getNameUser } from "./js-foundation/04-ArrowFuction.js";
 // import { angel } from './js-foundation/05-factory.js';
-import { GetpokemonById } from './js-foundation/06-promises.js';
+import {
+  GetpokemonById,
+  GetpokemonById2,
+} from "./js-foundation/06-promises.js";
 
 // console.log(angel);
-
 
 // console.log(Procesos.saludar());
 
@@ -27,5 +29,6 @@ import { GetpokemonById } from './js-foundation/06-promises.js';
 //   console.log(user);
 // });
 
+GetpokemonById(2).then((pokemon) => console.log(pokemon));
 
-GetpokemonById(2);
+GetpokemonById2(1).then((pokemon) => console.log(pokemon));

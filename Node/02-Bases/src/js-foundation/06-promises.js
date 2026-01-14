@@ -1,16 +1,18 @@
 export const GetpokemonById = async (id) => {
   const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
 
-  try {
-    const response = await fetch(url);
+  return fetch( url )
+  .then((resp)  => resp.json())
+  .then( ( pokemon ) => pokemon.name );
+};
 
-    if (!response.ok) {
-      throw new Error(`Pokémon con id ${id} no existe`);
-    }
+export const GetpokemonById2 = async (id) => {
+  const url = `https://pokeapi.co/api/v2/pokemon/${id}`;
 
-    const pokemon = await response.json();
-    console.log(pokemon.name);
-  } catch (error) {
-    console.error("Error:", error.message);
-  }
+  const resp = await fetch(url);
+  const pokemon = await resp.json();
+
+  throw new Error('Pokemon no existe');
+
+  return pokemon.name
 };
